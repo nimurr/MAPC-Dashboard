@@ -24,6 +24,13 @@ import Appointment from "../dashboardMenu/sidebarMenu/Appointment/Appointment";
 import Categoriess from './../dashboardMenu/sidebarMenu/CatagoriesMain/Categories';
 import Recruitment from "../dashboardMenu/sidebarMenu/Recruitment/Recruitment";
 import RecruitmentUserDetails from "../dashboardMenu/sidebarMenu/Recruitment/RecruitmentUserDetails";
+import Transactions from "../dashboardMenu/sidebarMenu/Transactions/Transactions";
+import Stations from "../dashboardMenu/sidebarMenu/Stations/Stations";
+import Report from "../dashboardMenu/sidebarMenu/Report/Report";
+import UserManagement from "../dashboardMenu/sidebarMenu/UserManagemant/UserManagemant";
+import Logs from "../dashboardMenu/sidebarMenu/Logs/Logs";
+import Maps from "../dashboardMenu/sidebarMenu/Maps/Maps";
+import AdminList from "../dashboardMenu/sidebarMenu/AdminList/AdminList";
 
 export const router = createBrowserRouter([
   {
@@ -68,9 +75,34 @@ export const router = createBrowserRouter([
         element: <ApprovedUsers />,
       },
       {
-        path: "earnings",
-        element: <Earnings />,
+        path: "transactions",
+        element: <Transactions />,
       },
+      {
+        path: "stations",
+        element: <Stations />,
+      },
+      {
+        path: "report",
+        element: <Report />,
+      },
+      {
+        path: "logs",
+        element: <Logs />,
+      },
+      {
+        path: "user-management",
+        element: <UserManagement />,
+      },
+      {
+        path: "maps",
+        element: <Maps />,
+      },
+      {
+        path: "adminlist",
+        element: <AdminList />,
+      },
+
       {
         path: "caregivers",
         element: <Categories />,

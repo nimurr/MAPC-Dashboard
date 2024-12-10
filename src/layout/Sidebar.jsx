@@ -2,7 +2,8 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import logo from "./../../public/image/logo.png";
 
 import { 
-  FaRegUser, 
+  FaRegUser,
+  FaUsers, 
    
 } from "react-icons/fa6";
  
@@ -10,9 +11,12 @@ import { BiSolidDashboard } from "react-icons/bi";
 import { CiCalendarDate, CiSettings } from "react-icons/ci";
 import Swal from "sweetalert2"; 
 import { IoIosLogOut } from "react-icons/io";
-import { FaHome, FaUserFriends } from "react-icons/fa";
-import { MdMenu } from "react-icons/md"; 
+import { FaHome, FaUserCog, FaUserFriends } from "react-icons/fa";
+import { MdAddLocation, MdMenu, MdPayment } from "react-icons/md"; 
 import { IoSearch } from "react-icons/io5";
+import { LiaChargingStationSolid } from "react-icons/lia";
+import { TbReport } from "react-icons/tb";
+import { PiVinylRecordLight } from "react-icons/pi";
 
 const Sidebar = () => {
   const navigate = useNavigate();
@@ -56,6 +60,8 @@ const Sidebar = () => {
 
         <div className="sm:ml-5">
           <ul>
+
+            
             <NavLink
               to="/dashboard/home"
               className={({ isActive }) =>
@@ -66,6 +72,90 @@ const Sidebar = () => {
             >
               <FaHome className="h-7 w-7 lg:h-5 lg:w-5" />
               <span className="hidden ml-2 sm:block">Home</span>
+            </NavLink>
+ 
+            <NavLink
+              to="/dashboard/transactions"
+              className={({ isActive }) =>
+                isActive
+                  ? "flex cursor-pointer items-center text-[18px] font-medium p-[10px] bg-primary text-[#fff] m-[6px] rounded-lg"
+                  : "flex text-[#000] cursor-pointer items-center text-[18px]  font-medium p-[10px] m-[6px] rounded-lg"
+              }
+            >
+              <MdPayment className="h-7 w-7 lg:h-5 lg:w-5" />
+              <span className="hidden ml-2 sm:block">Transactions</span>
+            </NavLink>
+ 
+            <NavLink
+              to="/dashboard/stations"
+              className={({ isActive }) =>
+                isActive
+                  ? "flex cursor-pointer items-center text-[18px] font-medium p-[10px] bg-primary text-[#fff] m-[6px] rounded-lg"
+                  : "flex text-[#000] cursor-pointer items-center text-[18px]  font-medium p-[10px] m-[6px] rounded-lg"
+              }
+            >
+              <LiaChargingStationSolid className="h-7 w-7 lg:h-5 lg:w-5" />
+              <span className="hidden ml-2 sm:block">Stations</span>
+            </NavLink>
+ 
+            <NavLink
+              to="/dashboard/report"
+              className={({ isActive }) =>
+                isActive
+                  ? "flex cursor-pointer items-center text-[18px] font-medium p-[10px] bg-primary text-[#fff] m-[6px] rounded-lg"
+                  : "flex text-[#000] cursor-pointer items-center text-[18px]  font-medium p-[10px] m-[6px] rounded-lg"
+              }
+            >
+              <TbReport className="h-7 w-7 lg:h-5 lg:w-5" />
+              <span className="hidden ml-2 sm:block">Report</span>
+            </NavLink>
+ 
+            <NavLink
+              to="/dashboard/user-management"
+              className={({ isActive }) =>
+                isActive
+                  ? "flex cursor-pointer items-center text-[18px] font-medium p-[10px] bg-primary text-[#fff] m-[6px] rounded-lg"
+                  : "flex text-[#000] cursor-pointer items-center text-[18px]  font-medium p-[10px] m-[6px] rounded-lg"
+              }
+            >
+              <FaUsers className="h-7 w-7 lg:h-5 lg:w-5" />
+              <span className="hidden ml-2 sm:block">User Management</span>
+            </NavLink>
+
+            <NavLink
+              to="/dashboard/logs"
+              className={({ isActive }) =>
+                isActive
+                  ? "flex cursor-pointer items-center text-[18px] font-medium p-[10px] bg-primary text-[#fff] m-[6px] rounded-lg"
+                  : "flex text-[#000] cursor-pointer items-center text-[18px]  font-medium p-[10px] m-[6px] rounded-lg"
+              }
+            >
+              <PiVinylRecordLight className="h-7 w-7 lg:h-5 lg:w-5" />
+              <span className="hidden ml-2 sm:block">Logs</span>
+            </NavLink>
+ 
+            <NavLink
+              to="/dashboard/maps"
+              className={({ isActive }) =>
+                isActive
+                  ? "flex cursor-pointer items-center text-[18px] font-medium p-[10px] bg-primary text-[#fff] m-[6px] rounded-lg"
+                  : "flex text-[#000] cursor-pointer items-center text-[18px]  font-medium p-[10px] m-[6px] rounded-lg"
+              }
+            >
+              <MdAddLocation className="h-7 w-7 lg:h-5 lg:w-5" />
+              <span className="hidden ml-2 sm:block">Map</span>
+            </NavLink>
+ 
+            <NavLink
+              to="/dashboard/adminlist"
+              className={({ isActive }) =>
+                isActive
+                  ? "flex cursor-pointer items-center text-[18px] font-medium p-[10px] bg-primary text-[#fff] m-[6px] rounded-lg"
+                  : "flex text-[#000] cursor-pointer items-center text-[18px]  font-medium p-[10px] m-[6px] rounded-lg"
+              }
+            >
+              <FaUserCog className="h-7 w-7 lg:h-5 lg:w-5" />
+              <span className="hidden ml-2 sm:block">AdminList</span>
             </NavLink>
  
            

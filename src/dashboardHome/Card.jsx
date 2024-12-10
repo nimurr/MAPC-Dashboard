@@ -128,7 +128,7 @@ const Card = () => {
     <div className=''>
       <div>
         <button className='text-3xl font-semibold mb-2 pb-2 border-b-4 text-primary border-primary mr-5'>Transaction Statistics</button>
-        <button className='text-3xl font-semibold mb-2 pb-2 text-gray-500'>Transaction Statistics</button>
+        <button className='text-3xl font-semibold mb-2 pb-2 text-gray-500'>Transaction by Stations</button>
       </div>
 
       <div className="mt-10 grid md:grid-cols-2 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-4 gap-2 grid-cols-1 lg:gap-2 xl:gap-10 w-full">

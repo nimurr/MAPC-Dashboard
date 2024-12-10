@@ -154,10 +154,10 @@ const EditProfiel = () => {
                     defaultCountry="US"
                     value={phoneNumber}
                     onChange={setPhoneNumber}
-                    inputClassName="" // Target the input field
-                    className="rounded-lg border-gray-300 focus:ring-blue-500 focus:border-blue-500 border-2 px-2"
-                     
+                    className="rounded-lg border-gray-300 bg-white placeholder:bg-white focus:ring-blue-500 focus:border-blue-500 border-2 px-2"
                   />
+
+
                 </div>
               </div>
             </div>
@@ -167,7 +167,7 @@ const EditProfiel = () => {
           <div className="flex sm:justify-end justify-center items-center mt-8">
             <Button
               htmlType="submit"
-              className="h-14 md:px-20 !bg-[#430750] !text-white rounded-lg text-lg font-medium"
+              className="h-14 md:px-20 !bg-primary !text-white rounded-lg text-lg font-medium"
             >
               Save Changes
             </Button>

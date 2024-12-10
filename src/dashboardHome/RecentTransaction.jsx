@@ -1,241 +1,246 @@
-import moment from 'moment';
-import  { useState } from 'react'
-import { InfoCircleOutlined } from '@ant-design/icons';
-import { DatePicker, Modal, Table, Tooltip } from 'antd';
-import { IoSearchOutline } from 'react-icons/io5';
+import React, { useState } from "react";
+import { Table, Tag, Tooltip, Input, Modal } from "antd";
+import { InfoCircleOutlined } from "@ant-design/icons";
 
-export default function RecentTransaction() {
-
-    const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedUser, setSelectedUser] = useState(null); // Store selected user details
-  const [currentPage, setCurrentPage] = useState(1); // Pagination state
-  const [pageSize, setPageSize] = useState(5); // Rows per page
-  const [searchQuery, setSearchQuery] = useState(""); // Search query state
-  const [selectedDate, setSelectedDate] = useState(null); // Selected date for filtering
-
-  const showModal = (user) => {
-    setSelectedUser(user);
-    setIsModalOpen(true);
-  };
-
-  const closeModal = () => {
-    setIsModalOpen(false);
-    setSelectedUser(null); // Clear selected user when modal closes
-  };
-
-  const onDateChange = (date, dateString) => {
-    setSelectedDate(date ? moment(dateString, "YYYY-MM-DD") : null);
-  };
-
-  const columns = [
-    {
-      title: "#SI",
-      dataIndex: "id",
-      key: "id",
-      render: (text, _, index) => (currentPage - 1) * pageSize + index + 1 // Adjust for pagination
-    },
-    {
-      title: "User Name",
-      dataIndex: "userName",
-      key: "userName"
-    },
-    {
-      title: "Email",
-      dataIndex: "email",
-      key: "email"
-    },
-    {
-      title: "Phone Number",
-      dataIndex: "phoneNumber",
-      key: "phoneNumber"
-    },
-    {
-      title: "Join Date",
-      dataIndex: "joinDate",
-      key: "joinDate"
-    },
-    {
-      title: "Action",
-      key: "action",
-      render: (text, record) => (
-        <Tooltip title="More Info">
-          <InfoCircleOutlined
-            onClick={() => showModal(record)}
-            style={{ color: "#5c3c92", fontSize: "18px", cursor: "pointer" }}
-          />
-        </Tooltip>
-      )
-    }
-  ];
-
-  const data = [
+const App = () => {
+  const [dataSource, setDataSource] = useState([
     {
       id: 1,
-      userName: "Enrique",
-      email: "abc@gmail.com",
-      phoneNumber: "12345678",
-      joinDate: "16 Apr 2024",
-      address: "2715 Ash Dr. San Jose, South Dakota 83475"
+      userName: "John Doe",
+      email: "john@example.com",
+      phoneNumber: "123-456-7890",
+      address: "123 Main St, New York",
+      joinDate: "2024-01-01",
+      package: "Basic",
+      transactionId: "TX12345",
+      amount: "50 somon",
+      place: "New York",
+      payment: "Card",
+      status: "Success",
     },
     {
       id: 2,
-      userName: "Sophia",
-      email: "sophia@gmail.com",
-      phoneNumber: "87654321",
-      joinDate: "20 Apr 2024",
-      address: "1234 Main St, Los Angeles, California 90012"
+      userName: "Jane Smith",
+      email: "jane@example.com",
+      phoneNumber: "987-654-3210",
+      address: "456 Elm St, London",
+      joinDate: "2024-02-01",
+      package: "Premium",
+      transactionId: "TX54321",
+      amount: "100 somon",
+      place: "London",
+      payment: "PayPal",
+      status: "Failed",
+    },
+    // Add more sample data as needed
+  ]);
+
+  const [searchText, setSearchText] = useState("");
+  const [filteredData, setFilteredData] = useState(dataSource);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [selectedUser, setSelectedUser] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const pageSize = 5;
+
+  // Search Functionality
+  const handleSearch = (value) => {
+    setSearchText(value);
+    const filtered = dataSource.filter((item) =>
+      Object.values(item).some(
+        (field) =>
+          typeof field === "string" &&
+          field.toLowerCase().includes(value.toLowerCase())
+      )
+    );
+    setFilteredData(filtered);
+  };
+
+  // Open Modal
+  const openModal = (record) => {
+    setSelectedUser(record);
+    setIsModalOpen(true);
+  };
+
+  // Close Modal
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setSelectedUser(null);
+  };
+
+  // Table Columns Configuration
+  const columns = [
+    {
+      title: "SL_No",
+      dataIndex: "id",
+      key: "id",
+      render: (text, _, index) => (currentPage - 1) * pageSize + index + 1,
+      sorter: (a, b) => a.id - b.id,
+      onHeaderCell: () => ({
+        className: "cursor-pointer hover:bg-[#21b34c] focus:bg-[#21b34c] text-white", // Tailwind styles
+      }),
     },
     {
-      id: 3,
-      userName: "User 3",
-      email: "user3@gmail.com",
-      phoneNumber: "1234567890",
-      joinDate: "20 Apr 2024"
+      title: "User",
+      dataIndex: "userName",
+      key: "userName",
+      sorter: (a, b) => a.userName.localeCompare(b.userName),
+      onHeaderCell: () => ({
+        className: "cursor-pointer hover:bg-[#21b34c] focus:bg-[#21b34c] text-white",
+      }),
     },
     {
-      id: 4,
-      userName: "User 4",
-      email: "user4@gmail.com",
-      phoneNumber: "1234567890",
-      joinDate: "21 Apr 2024"
+      title: "Package",
+      dataIndex: "package",
+      key: "package",
+      sorter: (a, b) => a.package.localeCompare(b.package),
+      onHeaderCell: () => ({
+        className: "cursor-pointer hover:bg-[#21b34c] focus:bg-[#21b34c] text-white",
+      }),
     },
     {
-      id: 5,
-      userName: "User 5",
-      email: "user5@gmail.com",
-      phoneNumber: "1234567890",
-      joinDate: "22 Apr 2024"
+      title: "Transaction Id",
+      dataIndex: "transactionId",
+      key: "transactionId",
+      sorter: (a, b) => a.transactionId.localeCompare(b.transactionId),
+      onHeaderCell: () => ({
+        className: "cursor-pointer hover:bg-[#21b34c] focus:bg-[#21b34c] text-white",
+      }),
     },
     {
-      id: 6,
-      userName: "User 6",
-      email: "user6@gmail.com",
-      phoneNumber: "1234567890",
-      joinDate: "23 Apr 2024"
+      title: "Amount",
+      dataIndex: "amount",
+      key: "amount",
+      sorter: (a, b) => parseFloat(a.amount) - parseFloat(b.amount),
+      onHeaderCell: () => ({
+        className: "cursor-pointer hover:bg-[#21b34c] focus:bg-[#21b34c] text-white",
+      }),
     },
     {
-      id: 7,
-      userName: "User 7",
-      email: "user7@gmail.com",
-      phoneNumber: "1234567890",
-      joinDate: "24 Apr 2024"
-    }
+      title: "Place",
+      dataIndex: "place",
+      key: "place",
+      sorter: (a, b) => a.place.localeCompare(b.place),
+      onHeaderCell: () => ({
+        className: "cursor-pointer hover:bg-[#21b34c] focus:bg-[#21b34c] text-white",
+      }),
+    },
+    {
+      title: "Payment",
+      dataIndex: "payment",
+      key: "payment",
+      sorter: (a, b) => a.payment.localeCompare(b.payment),
+      onHeaderCell: () => ({
+        className: "cursor-pointer hover:bg-[#21b34c] focus:bg-[#21b34c] text-white",
+      }),
+    },
+    {
+      title: "Status",
+      dataIndex: "status",
+      key: "status",
+      render: (status) => {
+        let color =
+          status === "Success" ? "green" : status === "Failed" ? "red" : "blue";
+        return <Tag color={color}>{status}</Tag>;
+      },
+      sorter: (a, b) => a.status.localeCompare(b.status),
+      onHeaderCell: () => ({
+        className: "cursor-pointer hover:bg-[#21b34c] focus:bg-[#21b34c] text-white",
+      }),
+    },
+    {
+      title: "Actions",
+      key: "action",
+      render: (text, record) => (
+        <Tooltip title="View Details">
+          <InfoCircleOutlined
+            onClick={() => openModal(record)}
+            style={{ color: "#21b34c", fontSize: "18px", cursor: "pointer" }}
+          />
+        </Tooltip>
+      ),
+      onHeaderCell: () => ({
+        className: "cursor-pointer hover:bg-[#21b34c] focus:bg-[#21b34c] text-white",
+      }),
+    },
   ];
 
-  // Filtered data based on search query and selected date
-  const filteredData = data.filter((item) => {
-    const matchesSearchQuery =
-      item.userName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.email.toLowerCase().includes(searchQuery.toLowerCase());
-
-    const matchesDate =
-      !selectedDate ||
-      moment(item.joinDate, "DD MMM YYYY").isSame(selectedDate, "day");
-
-    return matchesSearchQuery && matchesDate;
-  });
-
   return (
-    <div>
-      <div className="">
-      <div className="bg-[#e8ebf0] pb-3 rounded-md mt-5">
-        <div className="md:flex justify-between p-5 items-center">
-          <h3 className="font-semibold">Recent Transactions</h3>
-          <div className="flex items-center flex-wrap gap-">
-            <DatePicker
-              className="p-2 rounded-full border-0"
-              onChange={onDateChange}
-              format="YYYY-MM-DD"
-            />
-            <input
-              className="md:mx-2 my-2 md:my-0 p-2 rounded-full text-sm"
-              placeholder="User Name"
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
-            <input
-              className="md:mx-2 my-2 md:my-0 p-2 rounded-full text-sm"
-              placeholder="User Name"
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
-            <button className="bg-[#430750] w-10 h-10 rounded-full flex justify-center items-center text-white">
-              <IoSearchOutline className="font-bold" />
+    <div className="bg-white rounded-md mx-5 overflow-x-scroll">
+      {/* Search Input */}
+      <div className="p-5 flex justify-between flex-wrap">
+        <div>
+          <h2 className="text-3xl font-semibold">List of Transations</h2>
+          <p className="text-xl text-gray-400">Select the number of entries to display or search payments.</p>
+        </div>
+        <Input.Search
+          placeholder="Search"
+          allowClear
+          value={searchText}
+          onChange={(e) => handleSearch(e.target.value)}
+          style={{ marginBottom: 16, width: 300 }}
+        />
+      </div>
+
+      {/* Table */}
+      <Table
+        className="custom-ant-table"
+        dataSource={filteredData}
+        columns={columns}
+        rowKey="id"
+        pagination={{
+          current: currentPage,
+          pageSize,
+          total: filteredData.length,
+          onChange: (page) => setCurrentPage(page),
+          style: { display: "flex", justifyContent: "center", padding: "10px 0" },
+        }}
+      />
+
+      {/* Modal for Record Details */}
+      <Modal open={isModalOpen} footer={null} onCancel={closeModal} centered>
+        <h2 className="text-xl font-semibold text-center">Transactions</h2>
+        <hr className="my-3" />
+        <div className="my-10">
+          {selectedUser && (
+            <>
+              <div className="flex justify-between items-center mt-5 font-semibold">
+                <span className="text-primary">User Name</span>
+                <span>{selectedUser.userName}</span>
+              </div>
+              <hr className="my-3" />
+              <div className="flex justify-between items-center mt-5 font-semibold">
+                <span className="text-primary">Email</span>
+                <span>{selectedUser.email}</span>
+              </div>
+              <hr className="my-3" />
+              <div className="flex justify-between items-center mt-5 font-semibold">
+                <span className="text-primary">Phone number</span>
+                <span>{selectedUser.phoneNumber}</span>
+              </div>
+              <hr className="my-3" />
+              <div className="flex justify-between items-center mt-5 font-semibold">
+                <span className="text-primary">Address</span>
+                <span>{selectedUser.address}</span>
+              </div>
+              <hr className="my-3" />
+              <div className="flex justify-between items-center mt-5 font-semibold">
+                <span className="text-primary">Joining date</span>
+                <span>{selectedUser.joinDate}</span>
+              </div>
+            </>
+          )}
+          <div className="mt-10 flex justify-center gap-5 items-center">
+            <button className="border-primary border-[1px] text-primary py-2 rounded-xl px-8 font-semibold">
+              Download
+            </button>
+            <button className="bg-primary text-white py-2 rounded-xl px-8 font-semibold">
+              Print
             </button>
           </div>
         </div>
-        <Table
-          className="custom-ant-table"
-          columns={columns}
-          dataSource={filteredData}
-          pagination={{
-            current: currentPage,
-            pageSize: pageSize,
-            onChange: (page, pageSize) => {
-              setCurrentPage(page);
-              setPageSize(pageSize);
-            },
-            total: filteredData.length,
-            showSizeChanger: true,
-            position: ["bottomCenter"], // Center the pagination
-            className: "custom-pagination" // Add a custom class for styling
-          }}
-          rowKey="id"
-          bordered
-          style={{
-            borderRadius: "10px",
-            overflow: "hidden"
-          }}
-          scroll={{ x: "max-content" }} // Adds horizontal scroll if content overflows
-          responsive
-        />
+      </Modal>
+    </div>
+  );
+};
 
-        <Modal open={isModalOpen} footer={null} onCancel={closeModal} centered>
-          <h2 className="text-xl font-semibold text-center">Transactions</h2>
-          <hr className="my-3" />
-          <div className="my-10">
-            {selectedUser && (
-              <>
-                <div className="flex justify-between items-center mt-5 font-semibold">
-                  <span>User Name</span>
-                  <span>{selectedUser.userName}</span>
-                </div>
-                <hr className="my-3" />
-                <div className="flex justify-between items-center mt-5 font-semibold">
-                  <span>Email</span>
-                  <span>{selectedUser.email}</span>
-                </div>
-                <hr className="my-3" />
-                <div className="flex justify-between items-center mt-5 font-semibold">
-                  <span>Phone number</span>
-                  <span>{selectedUser.phoneNumber}</span>
-                </div>
-                <hr className="my-3" />
-                <div className="flex justify-between items-center mt-5 font-semibold">
-                  <span>Address</span>
-                  <span>{selectedUser.address}</span>
-                </div>
-                <hr className="my-3" />
-                <div className="flex justify-between items-center mt-5 font-semibold">
-                  <span>Joining date</span>
-                  <span>{selectedUser.joinDate}</span>
-                </div>
-              </>
-            )}
-            <div className="mt-10 flex justify-center gap-5 items-center">
-              <button className="border-[#430750] border-[1px] text-[#430750] py-2 rounded-xl px-8 font-semibold">
-                Download
-              </button>
-              <button className="bg-[#430750] text-white py-2 rounded-xl px-8 font-semibold">
-                Print
-              </button>
-            </div>
-          </div>
-        </Modal>
-      </div>
-    </div>
-    </div>
-  )
-}
+export default App;
