@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { Table, Tag, Tooltip, Button, Modal, Input, Select, DatePicker, Form } from 'antd';
 import { InfoCircleOutlined } from '@ant-design/icons';
+import { RiDeleteBin6Fill } from 'react-icons/ri';
+import { IoEye } from 'react-icons/io5';
+import toast, { Toaster } from 'react-hot-toast';
 
 const AdminList = () => {
 
@@ -31,6 +34,10 @@ const AdminList = () => {
     },
     // Add more sample data as needed
   ]);
+
+  const handleDelete = () => {
+    return toast.success('User Delete Successfully !')
+  }
 
   const [selectedAdmin, setSelectedAdmin] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -82,10 +89,14 @@ const AdminList = () => {
       title: "Action",
       key: "action",
       render: (text, record) => (
-        <Tooltip title="View Details">
-          <InfoCircleOutlined
+        <Tooltip title="View Details" className='flex items-center gap-3'>
+          <IoEye
             onClick={() => openModal(record)}
-            style={{ color: "#21b34c", fontSize: "18px", cursor: "pointer" }}
+            style={{ color: "#000", fontSize: "18px", cursor: "pointer" }}
+          />
+          <RiDeleteBin6Fill
+            onClick={handleDelete}
+            style={{ color: "#d03918", fontSize: "18px", cursor: "pointer" }}
           />
         </Tooltip>
       ),
@@ -130,6 +141,11 @@ const AdminList = () => {
 
   return (
     <div className="bg-white rounded-md mx-5">
+      <Toaster
+        position="top-center"
+        reverseOrder={false}
+      />
+
       <div className="p-5 flex justify-between items-center flex-wrap">
         <div>
           <h2 className="text-3xl font-semibold">List of Admins</h2>
@@ -141,7 +157,7 @@ const AdminList = () => {
       </div>
 
       {/* Search Input */}
-      <div className="my-5 flex items-center justify-between flex-wrap">
+      <div className="p-5 flex items-center justify-between flex-wrap">
         <div>
           <span className="font-semibold text-xl">Shows : </span>
           <select className="py-1 px-2 border-primary border-2 cursor-pointer text-lg md:text-xl bg-[#ecfdf5] text-black rounded w-20 outline-none" name="pagination" id="">
