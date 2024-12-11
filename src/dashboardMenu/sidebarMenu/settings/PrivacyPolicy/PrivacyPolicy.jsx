@@ -13,7 +13,7 @@ const PrivacyPolicy = () => {
     <div className="">
       <div className="mt-12 sm:mx-6">
         <Link to="/dashboard/settings" className="flex items-center gap-2">
-          <FaCircleArrowLeft className="text-[#430750] w-8 h-8" />
+          <FaCircleArrowLeft className="text-primary w-8 h-8" />
           <p className="font-semibold text-[20px]">Privacy & Policy</p>
         </Link>
         <div className="mt-4">
@@ -75,7 +75,7 @@ const PrivacyPolicy = () => {
             onClick={() =>
               navigate(`editprivacypolicy`)
             }
-            className="h-[44px] w-full sm:w-[260px] !text-white !bg-[#430750] rounded-[8px]"
+            className="h-[44px] w-full sm:w-[260px] !text-white !bg-primary rounded-[8px]"
           >
             Edit
           </button>

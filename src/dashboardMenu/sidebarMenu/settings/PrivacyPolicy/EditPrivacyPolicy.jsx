@@ -58,7 +58,7 @@ const EditPrivacyPolicy = () => {
     <div className="mt-8 sm:mx-6">
       <Toaster reverseOrder={false} />
       <Link to='/dashboard/settings/privacypolicy' className="flex items-center gap-2">
-        <FaCircleArrowLeft className=" text-[#430750] w-8 h-8" />
+        <FaCircleArrowLeft className=" text-primary w-8 h-8" />
         <p className=" font-semibold sm:text-[30px] text-xl">Edit Privacy Policy</p>
       </Link>
       <Form
@@ -86,7 +86,7 @@ const EditPrivacyPolicy = () => {
             <Button
               loading={isLoading}
               htmlType="submit"
-              className=" h-[44px] w-full sm:w-[260px] !text-white !bg-[#430750] rounded-[8px]"
+              className=" h-[44px] w-full sm:w-[260px] !text-white !bg-primary rounded-[8px]"
             >
               Update Privacy
             </Button>

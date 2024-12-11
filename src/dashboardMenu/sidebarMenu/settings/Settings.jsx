@@ -55,7 +55,7 @@ const Settings = () => {
          {/* Trigger Button */}
           <div
             onClick={showModal}
-            className="mt-8 pl-4 cursor-pointer flex justify-between bg-[#F7F7F7] hover:bg-[#430750] hover:text-white rounded items-center w-full h-[75px]"
+            className="mt-8 pl-4 cursor-pointer flex justify-between bg-[#F7F7F7] hover:bg-primary hover:text-white rounded items-center w-full h-[75px]"
           >
             <p className="text-[18px] ml-8 font-medium text-center">
               Change Password
@@ -107,13 +107,13 @@ const Settings = () => {
                     <div className="flex justify-between">
                       <button
                         onClick={() => setIsForgotPassword(false)}
-                        className="text-[#430750] font-semibold"
+                        className="text-primary font-semibold"
                       >
                         Back
                       </button>
                       <button
                         type="submit"
-                        className="text-white font-semibold bg-[#430750] hover:bg-[#430750dc] rounded-lg p-2 h-12"
+                        className="text-white font-semibold bg-primary hover:bg-primary rounded-lg p-2 h-12"
                       >
                         Send OTP
                       </button>
@@ -161,13 +161,13 @@ const Settings = () => {
                     <div className="flex justify-between">
                       <button
                         onClick={() => setIsOtpSent(false)}
-                        className="text-[#430750] font-semibold"
+                        className="text-primary font-semibold"
                       >
                         Back
                       </button>
                       <button
                         type="submit"
-                        className="text-white font-semibold bg-[#430750] hover:bg-[#430750dc] rounded-lg p-2 h-12"
+                        className="text-white font-semibold bg-primary hover:bg-primary rounded-lg p-2 h-12"
                       >
                         Verify OTP
                       </button>
@@ -238,13 +238,13 @@ const Settings = () => {
                           setIsOtpVerified(false);
                           setIsOtpSent(true);
                         }}
-                        className="text-[#430750] font-semibold"
+                        className="text-primary font-semibold"
                       >
                         Back
                       </button>
                       <button
                         type="submit"
-                        className="text-white font-semibold bg-[#430750] hover:bg-[#430750dc] rounded-lg p-2 h-12"
+                        className="text-white font-semibold bg-primary hover:bg-primary rounded-lg p-2 h-12"
                       >
                         Reset Password
                       </button>
@@ -306,7 +306,7 @@ const Settings = () => {
                       <button
                         type="button"
                         onClick={() => setIsForgotPassword(true)}
-                        className="text-[#430750] font-semibold"
+                        className="text-primary font-semibold"
                       >
                         Forgot Password?
                       </button>
@@ -314,7 +314,7 @@ const Settings = () => {
                     <Form.Item>
                       <button
                         type="submit"
-                        className="w-full text-white font-semibold bg-[#430750] hover:bg-[#430750dc] rounded-lg p-2 h-12"
+                        className="w-full text-white font-semibold bg-primary hover:bg-primary rounded-lg p-2 h-12"
                       >
                         Change Password
                       </button>
@@ -329,7 +329,7 @@ const Settings = () => {
 
         <div
           onClick={() => navigate("/dashboard/settings/termcondition")}
-          className="mt-8 pl-4 cursor-pointer flex justify-between bg-[#F7F7F7] hover:bg-[#430750] hover:text-white rounded items-center w-full h-[75px]"
+          className="mt-8 pl-4 cursor-pointer flex justify-between bg-[#F7F7F7] hover:bg-primary hover:text-white rounded items-center w-full h-[75px]"
         >
           <p className="text-[18px] ml-8 font-medium text-center">
             Terms & Condition
@@ -344,7 +344,7 @@ const Settings = () => {
 
         <div
           onClick={() => navigate("/dashboard/settings/privacypolicy")}
-          className="mt-8 pl-4 cursor-pointer flex justify-between bg-[#F7F7F7] hover:bg-[#430750] hover:text-white rounded items-center w-full h-[75px]"
+          className="mt-8 pl-4 cursor-pointer flex justify-between bg-[#F7F7F7] hover:bg-primary hover:text-white rounded items-center w-full h-[75px]"
         >
           <p className="text-[18px] ml-8 font-medium text-center">
             Privacy & Policy
@@ -359,7 +359,7 @@ const Settings = () => {
 
         <div
           onClick={() => navigate("/dashboard/settings/aboutus")}
-          className="mt-8 pl-4 cursor-pointer flex justify-between bg-[#F7F7F7] hover:bg-[#430750] hover:text-white rounded items-center w-full h-[75px]"
+          className="mt-8 pl-4 cursor-pointer flex justify-between bg-[#F7F7F7] hover:bg-primary hover:text-white rounded items-center w-full h-[75px]"
         >
           <p className="text-[18px] ml-8 font-medium text-center">About Us</p>
           <Link

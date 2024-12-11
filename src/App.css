@@ -17,10 +17,22 @@
 /* Custom styles for Ant Design table */
 .custom-ant-table .ant-table-thead > tr > th {
   background-color: #21b34c; /* Purple background */
-  color: white; /* White text */
+   color: white; /*White text */
   text-align: left; /* Align text to the left */
   border-radius: 0 !important; /* Remove default rounded borders */
+  cursor: pointer;
 
+}
+.custom-ant-table .ant-table-thead > tr > th:hover{
+  color: black;
+}
+ 
+.custom-ant-table .ant-table-thead > tr > th:focus{
+  color: black;
+}
+ 
+.custom-ant-table .ant-table-thead > tr > th:active{
+  color: black;
 }
  
 

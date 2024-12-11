@@ -10,7 +10,7 @@ const Main = () => {
           <Sidebar />
         </div>
         <div className="flex flex-col flex-1 overflow-hidden">
-          <div className=" fixed xl:ml-[310px] lg:ml-[250px] md:ml-[200px] sm:ml-[120px] ml-[80px] w-[70%] mx-auto z-30  xl:w-[calc(98%-300px)] sm:w-[calc(98%-200px)] lg:w-[calc(98%-250px)]  sm:px-5">
+          <div className=" fixed xl:ml-[310px] lg:ml-[250px] md:ml-[200px] sm:ml-[120px] ml-[80px] w-[70%] mx-auto z-30  xl:w-[calc(99%-310px)] sm:w-[calc(98%-200px)] lg:w-[calc(98%-250px)]  sm:pl-5 ">
             <Header />
           </div>
           

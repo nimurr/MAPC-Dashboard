@@ -103,6 +103,14 @@ const AdminList = () => {
     },
   ];
 
+
+  const handleAddSectionSubmit = (values) => {
+    console.log("Form values:", values);
+    // Add logic for form submission (e.g., send data to backend)
+    closeAddSectionModal(); // Close the modal after submission
+  };
+
+
   // Modal handling for Admin Details
   const openModal = (record) => {
     setSelectedAdmin(record);
@@ -176,48 +184,78 @@ const AdminList = () => {
         />
       </div>
 
-      {/* Modal for Add New Admin */}
       <Modal
         visible={isAddSectionModalOpen}
         onCancel={closeAddSectionModal}
         footer={null}
         centered
       >
-        <div className="text-primary text-3xl font-semibold mb-5">Add New Admin</div>
+        <Form onFinish={handleAddSectionSubmit} layout="vertical">
+          <div className="text-primary text-3xl font-semibold mb-5">Add New Admins</div>
 
-        <Form.Item label="Full Name" name="fullName" rules={[{ required: true, message: "Please enter the full name" }]}>
-          <Input className="py-2" placeholder="Enter Full Name" />
-        </Form.Item>
+          {/* Full Name Field */}
+          <Form.Item
+            label="Full Name"
+            name="fullName"
+            rules={[{ required: true, message: "Please enter the full name" }]}
+          >
+            <Input className="py-2" placeholder="Enter Full Name" />
+          </Form.Item>
 
-        <Form.Item label="Email" name="email" rules={[{ required: true, message: "Please enter the email" }]}>
-          <Input className="py-2" placeholder="Enter Email" />
-        </Form.Item>
+          {/* Email Field */}
+          <Form.Item
+            label="Email"
+            name="email"
+            rules={[{ required: true, message: "Please enter the email" }]}
+          >
+            <Input className="py-2" placeholder="Enter Email" />
+          </Form.Item>
 
-        <Form.Item label="Password" name="password" rules={[{ required: true, message: "Please enter the password" }]}>
-          <Input.Password className="py-2" placeholder="Enter Password" />
-        </Form.Item>
+          {/* Password Field */}
+          <Form.Item
+            label="Password"
+            name="password"
+            rules={[{ required: true, message: "Please enter the password" }]}
+          >
+            <Input.Password className="py-2" placeholder="Enter Password" />
+          </Form.Item>
 
-        <Form.Item label="Mobile No" name="mobile" rules={[{ required: true, message: "Please enter the mobile number" }]}>
-          <Input className="py-2" placeholder="Enter Mobile No" />
-        </Form.Item>
+          {/* Mobile No Field */}
+          <Form.Item
+            label="Mobile No"
+            name="mobileNo"
+            rules={[{ required: true, message: "Please enter the mobile number" }]}
+          >
+            <Input className="py-2" placeholder="Enter Mobile No" />
+          </Form.Item>
 
-        <Form.Item label="Assigned Place" name="assignedPlace" rules={[{ required: true, message: "Please select a place" }]}>
-          <Select placeholder="Select Place">
-            <Select.Option value="Place A">Place A</Select.Option>
-            <Select.Option value="Place B">Place B</Select.Option>
-            <Select.Option value="Place C">Place C</Select.Option>
-          </Select>
-        </Form.Item>
+          {/* Assigned Place Field */}
+          <Form.Item
+            label="Assigned Place"
+            name="assignedPlace"
+            rules={[{ required: true, message: "Please select a place" }]}
+          >
+            <Select placeholder="Select Place">
+              <Select.Option value="New York">New York</Select.Option>
+              <Select.Option value="London">London</Select.Option>
+              {/* Add more options as needed */}
+            </Select>
+          </Form.Item>
 
-        <div className="flex justify-center gap-5">
-          <Button className="bg-primary text-white py-2 rounded-xl px-8 font-semibold">
-            Save
-          </Button>
-          <Button onClick={closeAddSectionModal} className="border-primary border-[1px] text-primary py-2 rounded-xl px-8 font-semibold">
-            Cancel
-          </Button>
-        </div>
+          <div className="flex justify-center gap-5">
+            <button type="submit" className="bg-primary text-white py-2 rounded-xl px-8 font-semibold">
+              Save
+            </button>
+            <button onClick={closeAddSectionModal} className="border-primary border-[1px] text-primary py-2 rounded-xl px-8 font-semibold">
+              Cancel
+            </button>
+          </div>
+        </Form>
       </Modal>
+
+
+
+
 
       {/* Table */}
       <Table

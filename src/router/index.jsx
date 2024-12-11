@@ -31,6 +31,10 @@ import UserManagement from "../dashboardMenu/sidebarMenu/UserManagemant/UserMana
 import Logs from "../dashboardMenu/sidebarMenu/Logs/Logs";
 import Maps from "../dashboardMenu/sidebarMenu/Maps/Maps";
 import AdminList from "../dashboardMenu/sidebarMenu/AdminList/AdminList";
+import UserNotification from "../dashboardMenu/sidebarMenu/UserNotification/UserNotification";
+import PromoCode from "../dashboardMenu/sidebarMenu/PromoCode/PromoCode";
+import UserFeedback from "../dashboardMenu/sidebarMenu/UserFeedback/UserFeedback";
+import PaymentGateways from "../dashboardMenu/sidebarMenu/PaymentGateways/PaymentGateways";
 
 export const router = createBrowserRouter([
   {
@@ -102,34 +106,34 @@ export const router = createBrowserRouter([
         path: "adminlist",
         element: <AdminList />,
       },
+      {
+        path: "user-notification",
+        element: <UserNotification />,
+      },
+      {
+        path: "promo-code",
+        element: <PromoCode />,
+      },
+      {
+        path: "user-feedback",
+        element: <UserFeedback />,
+      },
+      {
+        path: "payment-gateways",
+        element: <PaymentGateways />,
+      },
 
-      {
-        path: "caregivers",
-        element: <Categories />,
-      },
-      {
-        path: "caregivers/:id",
-        element: <CategoryDetails />,
-      },
-      {
-        path: "appointment",
-        element: <Appointment />,
-      },
-      {
-        path: "categories",
-        element: <Categoriess />,
-      },
-      {
-        path: "recruitment",
-        element: <Recruitment />,
-      },
-      {
-        path: "recruitment/:id",
-        element: <RecruitmentUserDetails />,
-      },
+
+
+
       {
         path: "settings",
         element: <Settings />,
+        // children:[
+        //   {
+        //     path:'/'
+        //   }
+        // ]
       },
       {
         path: "settings/privacypolicy",
