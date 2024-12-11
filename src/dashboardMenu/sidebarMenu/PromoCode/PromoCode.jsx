@@ -128,7 +128,7 @@ const UserNotification = () => {
                     <label htmlFor="">
                         <span className='block mb-2 font-semibold'>Code</span>
                         <input
-                            className="p-3 min-w-96 rounded-md border-2 border-primary focus:border-primary focus:outline-none"
+                            className="p-3 lg:min-w-96 rounded-md border-2 border-primary focus:border-primary focus:outline-none"
                             type="text"
                             placeholder="Enter Code"
                         />
@@ -137,7 +137,7 @@ const UserNotification = () => {
                     <label htmlFor="">
                         <span className='block mb-2 font-semibold'>Title</span>
                         <input
-                            className="p-3 min-w-60 rounded-md border-2 border-primary focus:border-primary focus:outline-none"
+                            className="p-3 lg:min-w-60 rounded-md border-2 border-primary focus:border-primary focus:outline-none"
                             type="text"
                             placeholder='Enter Title ' />
                     </label>
@@ -172,7 +172,7 @@ const UserNotification = () => {
                     </label>
                     <label htmlFor="applicablePlaces">
                         <span className='block mb-2 font-semibold'>Status</span>
-                        <select className="p-3 min-w-96 rounded-md border-2 border-primary bg-primary text-white focus:border-primary focus:outline-none"
+                        <select className="p-3 lg:min-w-96 w-48 rounded-md border-2 border-primary bg-primary text-white focus:border-primary focus:outline-none"
                             name="status" id="">
                             <option value="option1">option1</option>
                             <option value="option1">option1</option>

@@ -72,17 +72,17 @@ const EditProfiel = () => {
   };
 
   return (
-    <div className="font-[Aldrich]">
+    <div className="font-[Aldrich] mx-8 lg:mx-0 ">
       <Toaster reverseOrder={false} />
       <div
         onClick={() => navigate("/dashboard/profile")}
-        className="flex items-center cursor-pointer ml-6 mt-10 mb-16"
+        className="flex items-center cursor-pointer lg:ml-6 mt-10 mb-16"
       >
         <MdOutlineKeyboardArrowLeft size={30} />
         <h1 className="text-xl font-medium ml-2">Edit Profile</h1>
       </div>
 
-      <div className="sm:mx-6 sm:p-9 rounded-xl bg-white">
+      <div className="sm:mx-6 sm:p-9 rounded-xl bg-white px-2">
         <Form
           form={form} // Attach form reference
           layout="vertical"

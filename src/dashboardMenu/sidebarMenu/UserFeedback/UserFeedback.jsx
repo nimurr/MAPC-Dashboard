@@ -138,7 +138,7 @@ export default function UserFeedback() {
     };
 
     return (
-        <div className='mx-5'>
+        <div className='mx-5 w-full overflow-x-scroll bg-white'>
             <Table
                 className='custom-ant-table font-semibold'
                 dataSource={dataSource}

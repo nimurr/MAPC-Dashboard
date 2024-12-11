@@ -154,10 +154,10 @@ const AdminList = () => {
         reverseOrder={false}
       />
 
-      <div className="p-5 flex justify-between items-center flex-wrap">
+      <div className="lg:p-5 p-2 flex justify-between items-center gap-5 flex-wrap">
         <div>
           <h2 className="text-3xl font-semibold">List of Admins</h2>
-          <p className="text-xl text-gray-400">To select the number of displayed items, choose the desired amount via the select option.</p>
+          <p className="lg:text-xl text-gray-400">To select the number of displayed items, choose the desired amount via the select option.</p>
         </div>
         <Button onClick={openAddSectionModal} className="py-2 px-6 font-semibold bg-primary text-white">
           Add New Admin
@@ -168,7 +168,7 @@ const AdminList = () => {
       <div className="p-5 flex items-center justify-between flex-wrap">
         <div>
           <span className="font-semibold text-xl">Shows : </span>
-          <select className="py-1 px-2 border-primary border-2 cursor-pointer text-lg md:text-xl bg-[#ecfdf5] text-black rounded w-20 outline-none" name="pagination" id="">
+          <select className="lg:py-1 px-2 my-1 border-primary border-2 cursor-pointer text-lg md:text-xl bg-[#ecfdf5] text-black rounded w-20 outline-none" name="pagination" id="">
             <option value="5" key="">5</option>
             <option value="10" key="">10</option>
             <option value="15" key="">15</option>
@@ -258,16 +258,18 @@ const AdminList = () => {
 
 
       {/* Table */}
-      <Table
-        className="custom-ant-table"
-        dataSource={filteredData}
-        columns={columns}
-        rowKey="id"
-        pagination={{
-          pageSize: 5,
-          style: { display: 'flex', justifyContent: 'center', padding: '10px 0' },
-        }}
-      />
+      <div className='w-full overflow-x-scroll'>
+        <Table
+          className="custom-ant-table"
+          dataSource={filteredData}
+          columns={columns}
+          rowKey="id"
+          pagination={{
+            pageSize: 5,
+            style: { display: 'flex', justifyContent: 'center', padding: '10px 0' },
+          }}
+        />
+      </div>
 
       {/* Modal for Admin Details */}
       <Modal

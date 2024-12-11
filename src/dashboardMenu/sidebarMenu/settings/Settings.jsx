@@ -27,7 +27,7 @@ const Settings = () => {
   const handleCancel = () => setIsModalOpen(false);
 
   const onFinish = (values) => {
-    console.log("Form Submitted: ", values );
+    console.log("Form Submitted: ", values);
     if (isForgotPassword && !isOtpSent) {
       // Logic for sending OTP
       console.log("Sending OTP to:", values.email);
@@ -48,11 +48,11 @@ const Settings = () => {
   };
 
   return (
-    <div className="mt-8 sm:mx-6">
+    <div className="mt-8 sm:mx-6 mx-6">
       <h1 className="font-semibold text-[30px]">Settings</h1>
       <div>
-      <div>
-         {/* Trigger Button */}
+        <div>
+          {/* Trigger Button */}
           <div
             onClick={showModal}
             className="mt-8 pl-4 cursor-pointer flex justify-between bg-[#F7F7F7] hover:bg-primary hover:text-white rounded items-center w-full h-[75px]"
@@ -136,27 +136,27 @@ const Settings = () => {
                         className="rounded-lg border-gray-300 focus:ring-2 focus:ring-purple-500 h-12"
                       /> */}
                       <div className="flex justify-center sm:justify-start items-center gap-2 outline-none focus:border-blue-400 w-full">
-                      <OTPInput
-                        value={otp}
-                        onChange={setOtp}
-                        required
-                        numInputs={6}
-                        inputStyle={{
-                          height: "52px",
-                          width: "100%", // Default full width
-                          background: "transparent",
-                          border: "1px solid #ccc",
-                          borderRadius: "10px",
-                          marginRight: "8px",
-                          outline: "none",
-                          padding: "0 12px", // Padding for better input appearance
-                        }}
-                        renderSeparator={<span className="md:w-6"> </span>}
-                        renderInput={(props) => (
-                          <input {...props} className="w-full sm:w-[55px] md:w-[60px] text-center" />
-                        )}
-                      />
-              </div>
+                        <OTPInput
+                          value={otp}
+                          onChange={setOtp}
+                          required
+                          numInputs={6}
+                          inputStyle={{
+                            height: "52px",
+                            width: "100%", // Default full width
+                            background: "transparent",
+                            border: "1px solid #ccc",
+                            borderRadius: "10px",
+                            marginRight: "8px",
+                            outline: "none",
+                            padding: "0 12px", // Padding for better input appearance
+                          }}
+                          renderSeparator={<span className="md:w-6"> </span>}
+                          renderInput={(props) => (
+                            <input {...props} className="w-full sm:w-[55px] md:w-[60px] text-center" />
+                          )}
+                        />
+                      </div>
                     </Form.Item>
                     <div className="flex justify-between">
                       <button
@@ -324,10 +324,10 @@ const Settings = () => {
               </Form>
             </div>
           </Modal>
-      </div>
+        </div>
 
 
-        <div
+        {/* <div
           onClick={() => navigate("/dashboard/settings/termcondition")}
           className="mt-8 pl-4 cursor-pointer flex justify-between bg-[#F7F7F7] hover:bg-primary hover:text-white rounded items-center w-full h-[75px]"
         >
@@ -368,7 +368,9 @@ const Settings = () => {
           >
             <IoIosArrowForward />
           </Link>
-        </div>
+        </div> */}
+
+
       </div>
     </div>
   );

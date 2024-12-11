@@ -136,10 +136,10 @@ const UserNotification = () => {
         <div className='mx-5 bg-white rounded-md'>
             <Toaster /> {/* Toaster for notifications */}
 
-            <div className="p-5 flex justify-between items-center flex-wrap">
+            <div className="lg:p-5 p-2 flex justify-between items-center flex-wrap gap-2">
                 <div>
                     <h2 className="text-3xl font-semibold">Notification</h2>
-                    <p className="text-xl text-gray-400">To select the number of displayed items, choose the desired amount via the select option.</p>
+                    <p className="lg:text-xl text-gray-400">To select the number of displayed items, choose the desired amount via the select option.</p>
                 </div>
                 <div className='flex items-center gap-5 flex-wrap'>
                     <Button onClick={openAddSectionModal} className="py-2 px-6 font-semibold bg-primary text-white">
@@ -151,7 +151,7 @@ const UserNotification = () => {
                 </div>
             </div>
 
-            <div className='my-5 pr-5 flex items-center justify-between'>
+            <div className='my-5 pr-5 flex items-center flex-wrap gap-2 justify-between'>
                 <button className='p-2 bg-primary text-white flex items-center gap-3 font-semibold '><LuRefreshCw />  Refresh   </button>
                 <Input.Search
                     placeholder="Search"
@@ -238,14 +238,16 @@ const UserNotification = () => {
 
 
             {/* Table to display Notifications */}
-            <Table
-                className='custom-ant-table'
-                columns={columns}
-                dataSource={dataSource}
-                pagination={false}
-                rowKey="id"
-            />
+            <div className='w-full overflow-x-scroll'>
+                <Table
+                    className='custom-ant-table'
+                    columns={columns}
+                    dataSource={dataSource}
+                    pagination={false}
+                    rowKey="id"
+                />
 
+            </div>
 
 
         </div>

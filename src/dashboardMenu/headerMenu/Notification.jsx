@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 const Notification = () => {
   return (
     <div className="mx-6 bg-white rounded-lg overflow-hidden">
-      <Link to={'/dashboard/home'} className="font-semibold text-[30px] p-5 bg-primary text-white flex items-center gap-5"> <FaArrowLeft />
+      <Link to={'/dashboard/home'} className="font-semibold text-[30px]  p-5 bg-primary text-white flex items-center gap-5"> <FaArrowLeft />
         Notifications</Link>
 
 

@@ -124,6 +124,13 @@ const Header = () => {
     </Menu>
   );
 
+  const [showSearch, setShowSearch] = useState(false)
+
+  const handleShowSearch = () => {
+    setShowSearch(!showSearch)
+  }
+
+
   return (
     <div className="sm:w-auto w-full mb-[24px] rounded-full bg-primary mt-5 px-8 py-2 flex items-center justify-center lg:justify-between">
       <h2 className="text-white hidden lg:block text-3xl font-semibold">Home</h2>
@@ -134,7 +141,7 @@ const Header = () => {
           <input className="bg-transparent p-2 min-w-[250px] focus:border-none focus:outline-none focus:ring-0 " type="text" name="search" placeholder="Share here anything..." id="" />
         </label>
 
-        <IoSearchOutline className="text-3xl block  lg:hidden  text-white ml-3 " />
+        <IoSearchOutline onClick={handleShowSearch} className="text-3xl block  lg:hidden  text-white ml-3 " />
 
         <Link to={'/dashboard/notification'} className="w-12 h-12 bg-[#fff] flex justify-center items-center rounded-full">
           <IoNotifications className="text-2xl" />
@@ -148,7 +155,38 @@ const Header = () => {
           </div>
         </Link>
       </div>
-    </div>
+
+      {
+        showSearch && (
+          <div
+            onClick={handleShowSearch}
+            className="lg:hidden absolute top-0 left-0 right-0 p-4 h-screen flex items-center justify-center bg-black opacity-90 w-[100vw] -ml-20"
+          >
+            <div onClick={(e) => e.stopPropagation()} className="relative">
+              {/* Close Button */}
+              {/* <span
+                onClick={handleShowSearch}
+                className="text-5xl text-white cursor-pointer  flex justify-end mb-2 "
+              >
+                x
+              </span> */}
+              {/* Search Bar */}
+              <label htmlFor="" className="border-2 flex items-center justify-start rounded-lg bg-white">
+                <IoSearchOutline className="text-3xl text-red-500 ml-3" />
+                <input
+                  className="p-2 z-[99999] min-w-[250px] bg-white focus:border-none focus:outline-none focus:ring-0"
+                  type="text"
+                  name="search"
+                  placeholder="Share here anything..."
+                />
+              </label>
+            </div>
+          </div>
+        )
+      }
+
+
+    </div >
   );
 };
 

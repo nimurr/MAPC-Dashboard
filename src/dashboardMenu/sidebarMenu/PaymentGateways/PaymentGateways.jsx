@@ -185,7 +185,7 @@ const PaymentGateways = () => {
         {
             title: "Enabled",
             dataIndex: "enabled",
-            render: (enabled) => <Switch   />,
+            render: (enabled) => <Switch />,
         },
     ];
 
@@ -197,13 +197,15 @@ const PaymentGateways = () => {
                 </button>
             </div>
 
-            <Table
-                className="custom-ant-table font-semibold"
-                dataSource={dataSource}
-                columns={columns}
-                rowKey="key"
-                pagination={false}
-            />
+            <div className="w-full overflow-x-scroll">
+                <Table
+                    className="custom-ant-table font-semibold"
+                    dataSource={dataSource}
+                    columns={columns}
+                    rowKey="key"
+                    pagination={false}
+                />
+            </div>
 
             {/* Modal for Adding/Editing Payment Gateway */}
             <Modal

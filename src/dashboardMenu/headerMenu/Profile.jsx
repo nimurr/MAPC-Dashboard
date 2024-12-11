@@ -15,7 +15,7 @@ const Profile = () => {
   const imageUrl = url;
 
   return (
-    <div className="md:p-4 mt-5 sm:mt-0">
+    <div className="md:p-4 mt-5 sm:mt-0 mx-8 lg:mx-0">
       <h2 className="text-xl font-semibold mb-3">Your Profile  Picture</h2>
       <div className=" bg-white md:p-4 rounded-xl">
         <div className="lg:w-1/3 p-4 justify-center  gap-8">
@@ -27,7 +27,7 @@ const Profile = () => {
 
         </div>
 
-        <div className="mt-8 grid grid-cols-2 gap-10">
+        <div className="mt-8 lg:grid grid-cols-2 lg:gap-10 px-2">
           <div className="flex flex-col gap-6">
             <div className="flex flex-col md:flex-row gap-6">
               <div className="flex-1">
@@ -127,7 +127,7 @@ const Profile = () => {
       <div
         className=" my-5"
       >
-        <div className="w-96 !bg-primary !text-white py-3 px-6 rounded-lg cursor-pointer flex justify-center items-center gap-2 ">
+        <div className="lg:w-96 w-60 !bg-primary !text-white py-3 px-6 rounded-lg cursor-pointer flex justify-center items-center gap-2 ">
           
           <p>Save</p>
         </div>
