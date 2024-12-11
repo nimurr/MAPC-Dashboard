@@ -9,7 +9,7 @@ import {
 } from "react-icons/fa6";
 
 import { BiSolidDashboard } from "react-icons/bi";
-import { CiCalendarDate, CiSettings } from "react-icons/ci";
+import { CiBadgeDollar, CiCalendarDate, CiSettings } from "react-icons/ci";
 import Swal from "sweetalert2";
 import { IoIosLogOut, IoIosNotifications, IoMdSettings } from "react-icons/io";
 import { FaHome, FaUserCog, FaUserFriends } from "react-icons/fa";
@@ -62,7 +62,7 @@ const Sidebar = () => {
 
 
         <div className="sm:ml-5">
-          <ul className="overflow-y-scroll h-screen">
+          <ul className="overflow-y-scroll h-[80vh]">
 
 
             <NavLink
@@ -210,65 +210,21 @@ const Sidebar = () => {
               <span className="hidden ml-2 sm:block"> Payment Gateways</span>
             </NavLink>
 
-
-
             <NavLink
-              to="/dashboard/payment-gateways"
+              to="/dashboard/package"
               className={({ isActive }) =>
                 isActive
                   ? "flex cursor-pointer items-center text-[18px] font-medium p-[10px] bg-primary text-[#fff] m-[6px] rounded-lg"
                   : "flex text-[#000] cursor-pointer items-center text-[18px]  font-medium p-[10px] m-[6px] rounded-lg"
               }
             >
-              <FaHandHoldingDollar className="h-7 w-7 lg:h-5 lg:w-5" />
-              <span className="hidden ml-2 sm:block"> Payment Gateways</span>
+              <CiBadgeDollar className="h-7 w-7 lg:h-5 lg:w-5" />
+              <span className="hidden ml-2 sm:block"> Package</span>
             </NavLink>
 
 
 
-            <NavLink
-              to="/dashboard/payment-gateways"
-              className={({ isActive }) =>
-                isActive
-                  ? "flex cursor-pointer items-center text-[18px] font-medium p-[10px] bg-primary text-[#fff] m-[6px] rounded-lg"
-                  : "flex text-[#000] cursor-pointer items-center text-[18px]  font-medium p-[10px] m-[6px] rounded-lg"
-              }
-            >
-              <FaHandHoldingDollar className="h-7 w-7 lg:h-5 lg:w-5" />
-              <span className="hidden ml-2 sm:block"> Payment Gateways</span>
-            </NavLink>
-
-
-
-            <NavLink
-              to="/dashboard/payment-gateways"
-              className={({ isActive }) =>
-                isActive
-                  ? "flex cursor-pointer items-center text-[18px] font-medium p-[10px] bg-primary text-[#fff] m-[6px] rounded-lg"
-                  : "flex text-[#000] cursor-pointer items-center text-[18px]  font-medium p-[10px] m-[6px] rounded-lg"
-              }
-            >
-              <FaHandHoldingDollar className="h-7 w-7 lg:h-5 lg:w-5" />
-              <span className="hidden ml-2 sm:block"> Payment Gateways</span>
-            </NavLink>
-
-
-
-            <NavLink
-              to="/dashboard/payment-gateways"
-              className={({ isActive }) =>
-                isActive
-                  ? "flex cursor-pointer items-center text-[18px] font-medium p-[10px] bg-primary text-[#fff] m-[6px] rounded-lg"
-                  : "flex text-[#000] cursor-pointer items-center text-[18px]  font-medium p-[10px] m-[6px] rounded-lg"
-              }
-            >
-              <FaHandHoldingDollar className="h-7 w-7 lg:h-5 lg:w-5" />
-              <span className="hidden ml-2 sm:block"> Payment Gateways</span>
-            </NavLink>
-
-
-
-
+             
 
 
 
