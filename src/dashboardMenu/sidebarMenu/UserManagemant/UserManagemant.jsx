@@ -136,16 +136,18 @@ export default function UserManagement() {
                         style={{ marginBottom: 16, width: 300 }}
                     />
                 </div>
-                <Table
-                    className="custom-ant-table"
-                    dataSource={filteredData} // Use filtered data instead of dataSource
-                    columns={columns}
-                    rowKey="id"
-                    pagination={{
-                        pageSize: 5,
-                        style: { padding: '10px' }, // Adding 10px padding
-                    }}
-                />
+                <div className='w-full overflow-x-scroll'>
+                    <Table
+                        className="custom-ant-table"
+                        dataSource={filteredData} // Use filtered data instead of dataSource
+                        columns={columns}
+                        rowKey="id"
+                        pagination={{
+                            pageSize: 5,
+                            style: { padding: '10px' }, // Adding 10px padding
+                        }}
+                    />
+                </div>
             </div>
         </div>
     );

@@ -35,6 +35,7 @@ import UserNotification from "../dashboardMenu/sidebarMenu/UserNotification/User
 import PromoCode from "../dashboardMenu/sidebarMenu/PromoCode/PromoCode";
 import UserFeedback from "../dashboardMenu/sidebarMenu/UserFeedback/UserFeedback";
 import PaymentGateways from "../dashboardMenu/sidebarMenu/PaymentGateways/PaymentGateways";
+import Package from "../dashboardMenu/sidebarMenu/Package/Package";
 
 export const router = createBrowserRouter([
   {
@@ -121,6 +122,10 @@ export const router = createBrowserRouter([
       {
         path: "payment-gateways",
         element: <PaymentGateways />,
+      },
+      {
+        path: "package",
+        element: <Package />,
       },
 
 

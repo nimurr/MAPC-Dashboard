@@ -105,7 +105,7 @@ const Maps = () => {
             </LoadScript>
 
             {/* Sidebar with Search and Filters */}
-            <div className='absolute top-6 left-3 w-full flex items-center justify-between gap-5' >
+            <div className='absolute lg:top-6 top-14 left-3 w-full flex items-center flex-wrap lg:justify-between lg:gap-5' >
                 <div className='flex items-center gap-5'>
                     <select className=" py-1 font-semibold px-2 min-w-36 border-primary border-2 cursor-pointer text-lg md:text-xl bg-[#ecfdf5] text-black rounded w-20 outline-none " name="admins" id="">
                         <option value="All Admins">

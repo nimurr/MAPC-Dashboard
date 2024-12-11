@@ -2,7 +2,7 @@ import { Form, Input, Button } from "antd";
 import character from "../../public/image/forgotpass.png";
 import { HiOutlineMailOpen } from "react-icons/hi";
 import { MdOutlineArrowBackIos } from "react-icons/md";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import forgotPassword from "./../../public/image/forgotPassword.png";
 import logo from "./../../public/image/logo.png";
 import { useForgotPasswordMutation } from "../redux/features/auth/forgotPassword";
@@ -37,30 +37,22 @@ const ForgotPassword = () => {
   };
 
   return (
-    <div className="md:mt-20 mt-10 md:w-[80%] w-[90%] mx-auto bg-white rounded-[8px]">
+    <div className=" h-screen flex items-center justify-center md:w-[80%] w-[90%] mx-auto bg-white rounded-[8px]">
       <Toaster position="top-center" reverseOrder={false} />
 
-      <div className="md:grid grid-cols-2 min-h-[80vh]">
+      <div className="md:w-[50%] w-full">
         {/* Image Section */}
-        <div className=" h-full  hidden md:flex justify-center items-center">
-          <div className="mx-auto">
-            <img
-              src={forgotPassword}
-              alt="Signin"
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </div>
+         
 
         {/* Form Section */}
-        <div className="md:p-10 p-5 flex justify-center items-center">
+        <div className="md:p-10 p-5 flex justify-center items-center bg-[#f0fdf3]">
           <div className=" px-5 py-10 rounded-xl">
-            <div className="w-1/4 mx-auto">
+            {/* <div className="w-1/4 mx-auto">
               <img src={logo} alt="" />
-            </div>
+            </div> */}
             <div className="flex flex-col my-5">
               <h2 className="flex items-center gap-2 text-xl font-semibold">
-                <FaArrowLeftLong /> Forgot Password
+                <Link to={'/'}><FaArrowLeftLong /></Link> Forgot Password
               </h2>
               <p>Please enter your email address to reset your password.</p>
             </div>
@@ -117,7 +109,7 @@ const ForgotPassword = () => {
                   //   loading = {isLoading}
                   type="primary"
                   htmlType="submit"
-                  className="block w-full h-[52px] px-2 py-4 mt-2 !text-white !bg-[#3d1852]"
+                  className="block w-full h-[52px] px-2 py-4 mt-2 !text-white !bg-primary"
                 >
                   Send OTP
                 </Button>

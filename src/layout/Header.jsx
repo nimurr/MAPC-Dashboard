@@ -125,19 +125,24 @@ const Header = () => {
   );
 
   return (
-    <div className="sm:w-auto w-full mb-[24px] rounded-full bg-primary mt-5 px-8 py-2 flex items-center justify-between">
-      <h2 className="text-white text-3xl font-semibold">Home</h2>
-      <div className="flex items-center gap-6">
-        <label htmlFor="" className="border-2 flex items-center justify-start rounded-lg bg-white">
+    <div className="sm:w-auto w-full mb-[24px] rounded-full bg-primary mt-5 px-8 py-2 flex items-center justify-center lg:justify-between">
+      <h2 className="text-white hidden lg:block text-3xl font-semibold">Home</h2>
+
+      <div className="flex items-center justify-center  gap-6">
+        <label htmlFor="" className="border-2 hidden lg:flex items-center justify-start rounded-lg bg-white">
           <IoSearchOutline className="text-3xl text-red-500 ml-3 " />
           <input className="bg-transparent p-2 min-w-[250px] focus:border-none focus:outline-none focus:ring-0 " type="text" name="search" placeholder="Share here anything..." id="" />
         </label>
+
+        <IoSearchOutline className="text-3xl block  lg:hidden  text-white ml-3 " />
+
         <Link to={'/dashboard/notification'} className="w-12 h-12 bg-[#fff] flex justify-center items-center rounded-full">
           <IoNotifications className="text-2xl" />
         </Link>
-        <Link to={'/dashboard/profile'} className="bg-white px-3 py-1 rounded-lg flex items-center cursor-pointer gap-2">
+
+        <Link to={'/dashboard/profile'} className="bg-white lg:px-3 px-1 py-1 rounded-lg flex items-center cursor-pointer gap-2">
           <img className="w-10" src="../../public/admin-user.png" alt="" />
-          <div>
+          <div className="hidden lg:block">
             <h2 className="font-semibold">Bahodur</h2>
             <span className="text-sm -mt-2">Admin</span>
           </div>

@@ -221,10 +221,10 @@ const Stations = () => {
     return (
         <div className="bg-white rounded-md mx-5">
             {/* Search Input */}
-            <div className="p-5 flex justify-between items-center flex-wrap">
+            <div className="lg:p-5 p-2 flex justify-between items-center flex-wrap gap-5">
                 <div>
                     <h2 className="text-3xl font-semibold">Station List</h2>
-                    <p className="text-xl text-gray-400">Select the number of entries to display or search payments.</p>
+                    <p className="lg:text-xl text-gray-400">Select the number of entries to display or search payments.</p>
                 </div>
                 {/* <Input.Search
           placeholder="Search"
@@ -234,13 +234,13 @@ const Stations = () => {
           style={{ marginBottom: 16, width: 300 }}
         /> */}
                 <div className="flex items-center gap-2">
-                    <select className=" py-2 px-2 border-primary border-2 cursor-pointer text-lg md:text-xl bg-[#ecfdf5] text-black rounded w-20 mt-3 outline-none " name="item-1" id="">
+                    <select className=" lg:py-2 px-2 border-primary border-2 cursor-pointer text-lg md:text-xl bg-[#ecfdf5] text-black rounded w-20 mt-3 outline-none " name="item-1" id="">
                         <option value="All">All</option>
                         <option value="All-2">All-2</option>
                         <option value="All-3">All-3</option>
                     </select>
 
-                    <select className=" py-2 px-3 border-primary border-2 cursor-pointer text-lg md:text-xl bg-[#ecfdf5] text-black rounded w-48 mt-3 outline-none " name="item-1" id="">
+                    <select className=" lg:py-2 px-3 border-primary border-2 cursor-pointer text-lg md:text-xl bg-[#ecfdf5] text-black rounded w-48 mt-3 outline-none " name="item-1" id="">
                         <option value="All">All Admins</option>
                         <option value="All-2">All-2</option>
                         <option value="All-3">All-3</option>
@@ -248,7 +248,7 @@ const Stations = () => {
                 </div>
 
             </div>
-            <div className="m-5 flex flex-wrap items-center gap-3 justify-between">
+            <div className="lg:m-5 m-2 flex flex-wrap items-center gap-3 justify-between">
                 <div className="flex items-center gap-2">
                     <div>
                         <span className="font-semibold text-xl">Shows : </span>
@@ -335,20 +335,22 @@ const Stations = () => {
 
 
             {/* Table */}
-            <Table
-                className="custom-ant-table"
-                dataSource={filteredData}
-                columns={columns}
-                rowKey="id"
-                pagination={{
-                    current: currentPage,
-                    pageSize,
-                    total: filteredData.length,
-                    onChange: (page) => setCurrentPage(page),
-                    style: { display: 'flex', justifyContent: 'center', padding: '10px 0' },
-                }}
-            />
+            <div className="w-full overflow-x-scroll">
+                <Table
+                    className="custom-ant-table "
+                    dataSource={filteredData}
+                    columns={columns}
+                    rowKey="id"
+                    pagination={{
+                        current: currentPage,
+                        pageSize,
+                        total: filteredData.length,
+                        onChange: (page) => setCurrentPage(page),
+                        style: { display: 'flex', justifyContent: 'center', padding: '10px 0' },
+                    }}
+                />
 
+            </div>
 
             <Modal
                 className="custom-ant-table"

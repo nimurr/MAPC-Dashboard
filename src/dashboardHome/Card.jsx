@@ -125,13 +125,13 @@ const Card = () => {
 
 
   return (
-    <div className=''>
+    <div className='md:px-0 px-5'>
       <div>
-        <button className='text-3xl font-semibold mb-2 pb-2 border-b-4 text-primary border-primary mr-5'>Transaction Statistics</button>
-        <button className='text-3xl font-semibold mb-2 pb-2 text-gray-500'>Transaction by Stations</button>
+        <button className='text-xl md:text-3xl font-semibold mb-2 pb-2 border-b-4 text-primary border-primary mr-5'>Transaction Statistics</button>
+        <button className='text-xl md:text-3xl font-semibold mb-2 pb-2 text-gray-500'>Transaction by Stations</button>
       </div>
 
-      <div className="mt-10 grid md:grid-cols-2 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-4 gap-2 grid-cols-1 lg:gap-2 xl:gap-10 w-full">
+      <div className="md:mt-10 mt-5 grid md:grid-cols-2 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-4 gap-2 grid-cols-1 lg:gap-2 xl:gap-10 w-full">
         <div className=" rounded-md h-[180px] flex justify-between items-center card bg-[#FFFFFF] shadow-xl p-5">
           <div className="">
             <h2 className="text-4xl font-bold text-[#101625] mb-3">
@@ -190,43 +190,41 @@ const Card = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-4 my-10 gap-5 items-start">
-        <div className="bg-white rounded-md p-5 col-span-3">
+      <div className="lg:grid grid-cols-4 my-10 gap-5 items-start">
+        <div className="bg-white rounded-md lg:p-5 p-2 col-span-3">
           <div>
             <h2 className="text-2xl font-semibold">Statistics</h2>
             <div className="flex justify-end gap-10 my-5">
               <div className="flex items-center gap-2">
                 <span className="w-5 h-5 bg-[#b44228] block rounded-full"></span>
-                <h2 className="text-xl font-semibold">Amount (somon)</h2>
+                <h2 className="text-sm lg:text-xl font-semibold">Amount (somon)</h2>
               </div>
               <div className="flex items-center gap-2">
                 <span className="w-5 h-5 bg-primary block rounded-full"></span>
-                <h2 className="text-xl font-semibold">Energy Used (kW)</h2>
+                <h2 className="text-sm lg:text-xl font-semibold">Energy Used (kW)</h2>
               </div>
             </div>
           </div>
-
-          <ResponsiveContainer width="100%" height={600}>
-            <LineChart data={data}>
-              <XAxis dataKey="name" tickCount={10}>
-                <rect x={0} y={0} width="100%" height="30" fill="#2d3748" />
-              </XAxis>
-              <YAxis dataKey="amt" />
-              <CartesianGrid stroke="#eee" strokeDasharray="10 10" />
-              <Line type="monotone" dataKey="uv" stroke="#8884d8" />
-              <Line type="monotone" dataKey="pv" stroke="#82ca9d" />
-
-              {/* Tooltip for showing values on hover */}
-              <Tooltip />
-            </LineChart>
-          </ResponsiveContainer>
-
+          <div className="w-full h-[300px] md:h-[600px]">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={data}>
+                <XAxis dataKey="name" tickCount={10}>
+                  <rect x={0} y={0} width="100%" height="30" fill="#2d3748" />
+                </XAxis>
+                <YAxis dataKey="amt" />
+                <CartesianGrid stroke="#eee" strokeDasharray="10 10" />
+                <Line type="monotone" dataKey="uv" stroke="#b44228" />
+                <Line type="monotone" dataKey="pv" stroke="#82ca9d" />
+                <Tooltip />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
 
         </div>
         <div className="bg-white p-5 rounded-md">
-          <h2 className='text-xl font-semibold '>December 1, 2024, to December 12, 2024</h2>
+          <h2 className='lg:text-xl font-semibold '>December 1, 2024, to December 12, 2024</h2>
 
-          <div className="w-full mt-10" style={{ height: 200 }}>
+          <div className="w-full mt-10 md:h-[200px]">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart
                 data={data2}
@@ -238,15 +236,16 @@ const Card = () => {
                 }}
               >
                 <CartesianGrid strokeDasharray="3 3" />
-                {/* <XAxis dataKey="name" />
-                <YAxis /> */}
                 <Tooltip />
                 <Area type="monotone" dataKey="uv" stroke="#8884d8" fill="#65a678" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
+
+
+
           <div>
-            <div className=" rounded-md flex justify-between items-center my-10">
+            <div className=" rounded-md flex justify-between items-center my-10 ">
               <div className="">
                 <h2 className="text-3xl font-bold text-[#101625] mb-3">
                   42

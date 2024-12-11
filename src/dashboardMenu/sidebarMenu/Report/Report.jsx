@@ -212,7 +212,7 @@ export default function Report() {
             render: (text, record) => (
                 <Tooltip title="View Details">
 
-                    <button onClick={openModal2} className='bg-primary p-2 rounded-full text-white '>View Details</button>
+                    <button onClick={openModal2} className='bg-primary p-2 lg:rounded-full rounded text-white '>View Details</button>
                 </Tooltip>
             ),
         },
@@ -220,11 +220,11 @@ export default function Report() {
 
     return (
         <div className='mx-5'>
-            <div className='p-5 bg-white rounded-md'>
+            <div className='lg:p-5 p-2 bg-white rounded-md'>
                 <h2 className='text-3xl font-semibold mb-2'>Specify the period</h2>
-                <p className='text-xl text-gray-500'>You need to specify the period for which you want to generate a report.</p>
-                <div className='flex items-center justify-between gap-5'>
-                    <div className='grid grid-cols-3 gap-10 mt-5 w-[90%]'>
+                <p className='lg:text-xl text-gray-500'>You need to specify the period for which you want to generate a report.</p>
+                <div className='flex items-center justify-between flex-wrap gap-5'>
+                    <div className='grid lg:grid-cols-3 gap-10 mt-5 w-[90%]'>
                         <div>
                             <span className='font-semibold block'>Start</span>
                             <input
@@ -257,12 +257,13 @@ export default function Report() {
                     <button className='w-48 py-2 rounded text-white bg-primary'>Submit</button>
                 </div>
             </div>
+
             <div className="bg-white rounded-md mt-5">
                 {/* Search Input */}
-                <div className="p-5 flex justify-between items-center flex-wrap">
+                <div className="lg:p-5 p-2 flex justify-between gap-5 items-center flex-wrap">
                     <div>
                         <h2 className="text-3xl font-semibold">Station List</h2>
-                        <p className="text-xl text-gray-400">Select the number of entries to display or search payments.</p>
+                        <p className="lg:text-xl text-gray-400">Select the number of entries to display or search payments.</p>
                     </div>
 
                     <div className="flex items-center gap-2">
@@ -270,7 +271,7 @@ export default function Report() {
                     </div>
 
                 </div>
-                <div className="m-5 flex flex-wrap items-center gap-3 justify-between">
+                <div className="lg:m-5 m-2 flex flex-wrap items-center gap-3 justify-between">
                     <div className="flex items-center gap-2">
                         <div>
                             <span className="font-semibold text-xl">Shows : </span>
@@ -356,20 +357,22 @@ export default function Report() {
                 </Modal>
 
 
-                {/* Table */}
-                <Table
-                    className="custom-ant-table"
-                    dataSource={filteredData}
-                    columns={columns}
-                    rowKey="id"
-                    pagination={{
-                        current: currentPage,
-                        pageSize,
-                        total: filteredData.length,
-                        onChange: (page) => setCurrentPage(page),
-                        style: { padding: '10px 0', color: "#21b34c" },
-                    }}
-                />
+                <div className='w-full overflow-x-scroll'>
+                    {/* Table */}
+                    <Table
+                        className="custom-ant-table"
+                        dataSource={filteredData}
+                        columns={columns}
+                        rowKey="id"
+                        pagination={{
+                            current: currentPage,
+                            pageSize,
+                            total: filteredData.length,
+                            onChange: (page) => setCurrentPage(page),
+                            style: { padding: '10px 0', color: "#21b34c" },
+                        }}
+                    />
+                </div>
 
 
                 <Modal

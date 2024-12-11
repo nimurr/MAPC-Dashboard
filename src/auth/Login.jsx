@@ -54,11 +54,11 @@ const Login = () => {
   // onFinish={onFinish}
 
   return (
-    <div className=" md:mt-20 mt-10 md:w-[80%] w-[90%] mx-auto bg-white rounded-[8px]">
+    <div className="md:w-[80%] w-[90%] mx-auto bg-white h-screen flex items-center justify-center rounded-[8px]">
       <Toaster reverseOrder={false}></Toaster>
 
-      <div className="md:grid grid-cols-2 min-h-[80vh]">
-        <div className=" h-full  hidden md:flex justify-center items-center">
+      <div className=" md:w-[50%] w-full mx-auto bg-[#f0fdf3] rounded-md h-auto">
+        {/* <div className=" h-full  hidden md:flex justify-center items-center">
           <div className=" mx-auto">
             <img
               src={sideImage}
@@ -66,18 +66,18 @@ const Login = () => {
               className="w-full h-full object-cover"
             />
           </div>
-        </div>
+        </div> */}
         <div className="md:p-10 p-5 flex justify-center items-center">
           <Form
             onFinish={onFinish}
             className="login-form w-full p-5 rounded-xl "
           >
             <div className="w-1/4 mx-auto">
-              <img src={logo} alt="" />
+              {/* <img src={logo} alt="" /> */}
             </div>
-            <h2 className="text-3xl">Hello,Welcome!</h2>
+            <h2 className="text-3xl text-center font-semibold text-primary ">Hello,Welcome!</h2>
             <br />
-            <p className="my-5 block">Please Enter Your Details Below to Continue</p>
+            <p className="my-5 block text-center">Please Enter Your Details Below to Continue</p>
             <br />
             <div className="mb-4">
               {/* Email Field */}
@@ -118,13 +118,13 @@ const Login = () => {
             <div className="flex justify-between items-center">
               {/* Remember Me Checkbox */}
               <Form.Item>
-                <Checkbox className="text-[#3d1852] ">Remember me</Checkbox>
+                <Checkbox className="text-primary font-semibold">Remember me</Checkbox>
               </Form.Item>
 
               {/* Forgot Password Link */}
               <div className="mb-4 flex justify-between items-center">
                 <Link to="/forgotpassword">
-                  <p className="cursor-pointer text-[14px] font-medium text-[#3d1852]">
+                  <p className="cursor-pointer text-[14px] font-medium text-primary">
                     Forgot password?
                   </p>
                 </Link>
@@ -140,7 +140,7 @@ const Login = () => {
                 <Button
                   loading={isLoading}
                   htmlType="submit"
-                  className="block w-full h-[52px] px-2 py-4 mt-2 !text-white !bg-[#3d1852]"
+                  className="block w-full h-[52px] px-2 py-4 mt-2 font-semibold !text-white !bg-primary"
                 >
                   Log in
                 </Button>

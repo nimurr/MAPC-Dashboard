@@ -167,10 +167,10 @@ const App = () => {
   return (
     <div className="bg-white rounded-md mx-5 overflow-x-scroll">
       {/* Search Input */}
-      <div className="p-5 flex justify-between flex-wrap">
+      <div className="lg:p-5 p-2 flex justify-between gap-5 flex-wrap">
         <div>
           <h2 className="text-3xl font-semibold">List of Transations</h2>
-          <p className="text-xl text-gray-400">Select the number of entries to display or search payments.</p>
+          <p className="lg:text-xl text-gray-400">Select the number of entries to display or search payments.</p>
         </div>
         <Input.Search
           placeholder="Search"
@@ -182,19 +182,21 @@ const App = () => {
       </div>
 
       {/* Table */}
-      <Table
-        className="custom-ant-table"
-        dataSource={filteredData}
-        columns={columns}
-        rowKey="id"
-        pagination={{
-          current: currentPage,
-          pageSize,
-          total: filteredData.length,
-          onChange: (page) => setCurrentPage(page),
-          style: { display: "flex", justifyContent: "center", padding: "10px 0" },
-        }}
-      />
+      <div className="w-full overflow-x-scroll">
+        <Table
+          className="custom-ant-table"
+          dataSource={filteredData}
+          columns={columns}
+          rowKey="id"
+          pagination={{
+            current: currentPage,
+            pageSize,
+            total: filteredData.length,
+            onChange: (page) => setCurrentPage(page),
+            style: { display: "flex", justifyContent: "center", padding: "10px 0" },
+          }}
+        />
+      </div>
 
       {/* Modal for Record Details */}
       <Modal open={isModalOpen} footer={null} onCancel={closeModal} centered>

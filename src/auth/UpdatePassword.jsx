@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Form, Input, Button } from "antd";
 import { EyeInvisibleOutlined, EyeOutlined } from "@ant-design/icons";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import logo from "./../../public/image/logo.png";
 import UpdatePasswordImage from "./../../public/image/updatePassword.png";
 import { MdOutlineArrowBackIos } from "react-icons/md";
@@ -52,27 +52,20 @@ const UpdatePassword = () => {
   };
 
   return (
-    <div className=" mt-10 md:w-[80%] w-[90%] mx-auto bg-white rounded-[8px]">
+    <div className="  md:w-[80%] w-[90%] mx-auto bg-white rounded-[8px] h-screen flex items-center justify-center">
       <Toaster position="top-center" reverseOrder={false} />
-      <div className="md:grid grid-cols-2 min-h-[80vh]">
-        <div className="h-full  hidden md:flex justify-center items-center">
-          <div className=" mx-auto">
-            <img
-              src={UpdatePasswordImage}
-              alt="Signin"
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </div>
-        <div className="p-5 sm:p-10 flex justify-center items-center">
+      <div className="md:w-[50%] w-full">
+         
+        <div className="p-5 sm:p-10 flex justify-center items-center bg-[#f0fdf3]">
           <div className=" px-5 py-10 rounded-xl w-full max-w-md">
             <div>
-              <div className="w-1/4 mx-auto">
+              {/* <div className="w-1/4 mx-auto">
                 <img src={logo} alt="" />
-              </div>
+              </div> */}
               <div className="flex flex-col mb-5">
-                <h2 className="flex items-center gap-2 text-2xl font-semibold">
-                  <FaArrowLeftLong /> Verify Email
+                <h2 className="flex items-center gap-2 text-2xl font-semibold mb-2">
+                  <Link to={'/'} > <FaArrowLeftLong /></Link>
+                  Set New Password
                 </h2>
                 <p>Please enter your email address to reset your password.</p>
               </div>
@@ -139,21 +132,14 @@ const UpdatePassword = () => {
                 <Button
                   type="primary"
                   htmlType="submit"
-                  className="block w-full h-[52px] px-2 py-4 mt-2 !text-white !bg-[#3d1852]"
+                  className="block w-full h-[52px] px-2 py-4 mt-2 !text-white !bg-primary"
                 >
                   Update Password
                 </Button>
               </Form>
             </div>
 
-            <div className="flex justify-between items-center mt-4 sm:mt-6">
-              <small className="text-[14px] sm:text-[16px] font-normal">
-                Didn’t receive the code?
-              </small>
-              <small className="text-[14px] sm:text-[16px] font-medium text-[#3d1852] cursor-pointer">
-                Resend
-              </small>
-            </div>
+          
           </div>
         </div>
       </div>

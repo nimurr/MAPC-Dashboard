@@ -47,27 +47,19 @@ const VerifyOtp = () => {
   return (
     <div className="md:mt-20 mt-10 md:w-[80%] w-[90%] mx-auto bg-white rounded-[8px]">
       <Toaster position="top-center" reverseOrder={false} />
-      <div className="md:grid grid-cols-2 min-h-[80vh]">
-        <div className=" h-full hidden md:flex justify-center items-center">
-          <div className=" hidden md:block w-4/6  mx-auto">
-            <img
-              src={verifyOtpImage}
-              alt="Signin"
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </div>
-        <div className="md:p-10 p-5 flex justify-center items-center">
+      <div className="md:w-[50%] w-full mx-auto">
+        
+        <div className="md:p-10 p-5 flex justify-center items-center bg-[#f0fdf3]">
           <div className=" px-5 py-10 rounded-xl w-full">
             <div >
             <div className="w-1/4 mx-auto">
-              <img src={logo} alt="" />
+              {/* <img src={logo} alt="" /> */}
             </div>
               <div className="flex flex-col  my-5">
                 <h2 className="flex items-center gap-2 text-2xl font-semibold">
-                  <FaArrowLeftLong /> Verify Email
+                <Link to={'/'}><FaArrowLeftLong /></Link> Verify OTP
                 </h2>
-                <p>Please enter your email address to reset your password.</p>
+                <p>Please enter your Verify OTP</p>
               </div>
 
               <div className="flex justify-center sm:justify-start items-center gap-2 outline-none focus:border-blue-400 w-full">
@@ -92,10 +84,10 @@ const VerifyOtp = () => {
                 />
               </div>
               <div className="flex justify-between items-center mt-4 sm:mt-6">
-                <small className="text-[14px] sm:text-[16px] font-normal">
+                <small className="text-[14px] sm:text-[16px] font-normal text-primary">
                   Didn’t receive the code?
                 </small>
-                <small className="text-[14px] sm:text-[16px] font-medium text-[#3d1852] cursor-pointer">
+                <small className="text-[14px] sm:text-[16px] font-medium text-primary cursor-pointer">
                   Resend
                 </small>
               </div>
@@ -104,7 +96,7 @@ const VerifyOtp = () => {
 
             <Button
               onClick={sendOtp}
-              className="block w-full h-[52px] px-2 py-4 mt-2 !text-white !bg-[#3d1852] rounded-xl"
+              className="block w-full h-[52px] px-2 py-4 mt-2 !text-white !bg-primary rounded-xl"
             >
               Verify
             </Button>
